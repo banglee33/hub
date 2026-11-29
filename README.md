@@ -24,8 +24,8 @@
 
 1. 이 파일들을 새 레포 `banglee33/hub`에 올려요.
 2. **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 골라요.
-3. DNS에 서브도메인을 추가해요: `ttumin` CNAME → `banglee33.github.io`
-4. **Settings → Pages → Custom domain**에 `ttumin.ahza.app`을 넣고 저장해요. 인증서가 준비되면 **Enforce HTTPS**를 켜요.
+3. DNS에 서브도메인을 추가해요: `banglee` CNAME → `banglee33.github.io`
+4. **Settings → Pages → Custom domain**에 `banglee.ahza.app`을 넣고 저장해요. 인증서가 준비되면 **Enforce HTTPS**를 켜요.
    (Actions로 배포할 때는 CNAME 파일 대신 이 설정을 써요.)
 5. 미사일 크래프트 레포의 **About(톱니바퀴) → Topics**에 `ttumin-hub`를 추가해요.
 6. **Actions** 탭에서 **Run workflow**를 한 번 눌러요.
