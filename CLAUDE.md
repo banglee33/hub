@@ -10,13 +10,13 @@
 
 ## 구조
 
-- 허브: 이 레포 → GitHub Actions로 배포 → `ttumin.ahza.app` (`hub.yml`의 `domain`)
+- 허브: 이 레포 → GitHub Actions로 배포 → `banglee.ahza.app` (`hub.yml`의 `domain`)
 - 작품: 레포마다 깃헙 페이지 + 서브도메인 `<레포이름>.ahza.app`
   - 작품끼리 저장 데이터(localStorage)와 서비스워커가 섞이지 않게 **꼭 서브도메인을 따로 써요.**
 - 작품 찾기: `hub.yml`의 `owner` 계정에서 토픽 `topic`(ttumin-hub)이 달린 공개 레포를 찾아요(템플릿·포크 제외). 그다음 `projects.yml`의 `include`를 더하고 `hide`를 빼요.
   - 레포 목록 API가 실패하면 빌드를 멈춰요(작품이 빠진 사이트를 올리지 않으려고).
 - 빌드 시점: 1시간마다(매시 17분), 이 레포 push, Run workflow, 작품 레포의 `repository_dispatch`(event_type `project-updated`)
-- 새 작품 레포는 `banglee33/ttumin-template`으로 만들어요. 템플릿에 허브 알림 워크플로와 약속이 들어 있어요.
+- 새 작품 레포는 `banglee33/template`으로 만들어요. 템플릿에 허브 알림 워크플로와 약속이 들어 있어요.
 - `tools/build_hub.py`가 `raw.githubusercontent.com`에서 각 작품의 `summary.md`와 그림을 읽어서 `_site/`를 만들어요.
   - 그림은 `ImageOps.exif_transpose`로 회전을 바로잡고, exif 없이 webp로 다시 저장해요(사진 위치 정보 제거).
   - 작품 하나를 못 읽으면 건너뛰고, 하나도 못 읽으면 실패로 멈춰서 기존 사이트를 지키게 해요.
