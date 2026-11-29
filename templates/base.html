@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ cfg.title }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ cfg.intro }}{% endblock %}">
+<meta name="author" content="{{ cfg.author }}">
+<meta name="theme-color" content="#fafcfe">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ cfg.title }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:url" content="{{ site_url }}{{ page_path }}">
+{% block og %}{% endblock %}
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+{% block body %}{% endblock %}
+<footer class="foot">
+  <p>만든이 {{ cfg.author }}</p>
+</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

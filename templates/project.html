@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} | {{ cfg.title }}{% endblock %}
+{% block desc %}{{ p.description }}{% endblock %}
+{% block og %}{% if p.og %}
+<meta property="og:image" content="{{ site_url }}{{ p.og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+{% if p.icon %}<link rel="apple-touch-icon" href="{{ root }}assets/{{ p.slug }}/icon.png">{% endif %}{% endblock %}
+{% block body %}
+<nav class="top wrap"><a href="{{ root }}">← 모든 작품</a></nav>
+
+<main id="main" class="wrap detail">
+  <header class="d-head">
+    {% if p.icon %}<img class="icon big" src="{{ root }}{{ p.icon }}" alt="" width="88" height="88">{% endif %}
+    <div>
+      <p class="no"><span>작품 {{ p.no }}</span>{% if p.status %}<em>{{ p.status }}</em>{% endif %}</p>
+      <h1>{{ p.title }}</h1>
+      <p class="desc">{{ p.description }}</p>
+    </div>
+  </header>
+
+  <div class="d-main">
+    {% if p.thumb %}
+    <figure class="shot">
+      <span class="tape"></span>
+      <img src="{{ root }}{{ p.thumb }}" alt="{{ p.title }} 게임 화면" width="1200" height="630">
+    </figure>
+    {% endif %}
+    <aside class="go">
+      <a class="play" href="{{ p.url }}">▶ {% if p.type == '서비스' %}써 보기{% else %}하러 가기{% endif %}</a>
+      <div class="qr">{{ p.qr|safe }}</div>
+      <p>휴대폰 카메라로 찍으면 바로 열려요</p>
+    </aside>
+  </div>
+
+  <dl class="facts">
+    {% if p.genre %}<div><dt>장르</dt><dd>{{ p.genre }}</dd></div>{% endif %}
+    {% if p.platforms %}<div><dt>할 수 있는 곳</dt><dd>{{ p.platforms|join(', ') }}</dd></div>{% endif %}
+    {% if p.orientation %}<div><dt>화면 방향</dt><dd>{{ p.orientation }}</dd></div>{% endif %}
+    {% if p.version %}<div><dt>버전</dt><dd>{{ p.version }}</dd></div>{% endif %}
+    {% if p.created %}<div><dt>처음 만든 날</dt><dd>{{ p.created|ko_date }}</dd></div>{% endif %}
+    {% if p.updated %}<div><dt>마지막 업데이트</dt><dd>{{ p.updated|ko_date }}</dd></div>{% endif %}
+  </dl>
+
+  <section class="story">
+    <h2>어떤 작품인가요?</h2>
+    {{ p.body|safe }}
+  </section>
+
+  {% if p.sketches %}
+  <section class="sketches">
+    <h2>처음 그린 그림</h2>
+    <p class="note">만들기 전에 종이에 먼저 그려 본 기획 그림이에요. 누르면 크게 보여요.</p>
+    <ul>
+      {% for s in p.sketches %}
+      <li><a href="{{ root }}{{ s.src }}"><span class="tape"></span><img src="{{ root }}{{ s.small }}" alt="기획 그림 {{ loop.index }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy"></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <ul class="links">
+    {% if p.plan_url %}<li><a href="{{ p.plan_url }}">기획서 보기</a></li>{% endif %}
+    <li><a href="{{ p.repo_url }}">만든 코드 보기 (깃헙)</a></li>
+  </ul>
+</main>
+{% endblock %}

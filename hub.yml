@@ -1,0 +1,13 @@
+# 허브 사이트 설정
+title: 뚜민의 만들기 공방
+author: 뚜민
+# 허브 주소 (Settings → Pages → Custom domain 에도 똑같이 넣어요)
+domain: ttumin.ahza.app
+intro: AI와 함께 직접 기획하고 만든 게임과 서비스를 모아 둔 곳이에요.
+
+# 작품 찾기: 이 깃헙 계정에서 아래 토픽이 달린 공개 레포를 모두 허브에 보여줘요
+owner: banglee33
+topic: ttumin-hub
+
+# 작품 레포에서 읽어 올 브랜치
+branch: main

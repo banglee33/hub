@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block og %}{% if projects and projects[0].og %}
+<meta property="og:image" content="{{ site_url }}{{ projects[0].og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}{% endblock %}
+{% block body %}
+<header class="hero">
+  <h1 class="notebook" aria-label="{{ cfg.title }}">
+    {%- set ns = namespace(i=0) -%}
+    {%- for word in cfg.title.split(' ') -%}
+    <span class="word" aria-hidden="true">
+      {%- for ch in word -%}<span class="cell" style="--i:{{ ns.i }}">{{ ch }}</span>{% set ns.i = ns.i + 1 %}{%- endfor -%}
+    </span>
+    {%- endfor -%}
+  </h1>
+  <p class="intro">{{ cfg.intro }}</p>
+  <p class="count">지금까지 만든 작품 <strong>{{ projects|length }}개</strong></p>
+</header>
+
+<main id="main" class="wrap">
+  {% if types|length > 1 %}
+  <div class="filters" role="group" aria-label="작품 종류">
+    <button type="button" aria-pressed="true" data-type="">전체</button>
+    {% for t in types %}<button type="button" aria-pressed="false" data-type="{{ t }}">{{ t }}</button>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if projects %}
+  <ol class="works" reversed>
+    {% for p in projects %}
+    <li class="work" data-type="{{ p.type }}">
+      <a class="shot" href="{{ root }}p/{{ p.slug }}/" tabindex="-1" aria-hidden="true">
+        <span class="tape"></span>
+        {% if p.thumb_s %}<img src="{{ root }}{{ p.thumb_s }}" alt="" width="720" height="378" loading="lazy">{% endif %}
+      </a>
+      <div class="info">
+        <p class="no"><span>작품 {{ p.no }}</span>{% if p.status %}<em>{{ p.status }}</em>{% endif %}</p>
+        <h2>
+          {% if p.icon %}<img class="icon" src="{{ root }}{{ p.icon }}" alt="" width="56" height="56">{% endif %}
+          <a href="{{ root }}p/{{ p.slug }}/">{{ p.title }}</a>
+        </h2>
+        <p class="desc">{{ p.description }}</p>
+        {% if p.tags %}<ul class="tags" aria-label="태그">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+        <div class="actions">
+          <a class="play" href="{{ p.url }}">▶ {% if p.type == '서비스' %}써 보기{% else %}하러 가기{% endif %}</a>
+          <a class="more" href="{{ root }}p/{{ p.slug }}/">자세히 보기</a>
+        </div>
+        {% if p.updated %}<p class="date">마지막 업데이트 {{ p.updated|ko_date }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty">아직 올린 작품이 없어요. 작품 레포에 토픽 <code>{{ cfg.topic }}</code>을 달면 1시간 안에 여기에 나타나요.</p>
+  {% endif %}
+</main>
+{% endblock %}
+{% block script %}{% if types|length > 1 %}
+<script>
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const t = b.dataset.type;
+  document.querySelectorAll('.work').forEach(w => { w.hidden = !!t && w.dataset.type !== t; });
+}));
+</script>{% endif %}{% endblock %}
