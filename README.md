@@ -2,7 +2,7 @@
 
 뚜민이 AI와 함께 만든 게임과 서비스를 한곳에 모아 보는 웹페이지예요.
 
-**▶ 보러 가기: https://ttumin.ahza.app**
+**▶ 보러 가기: https://banglee.ahza.app**
 
 ## 어떻게 돌아가나요?
 
